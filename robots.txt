@@ -1,28 +1,37 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /crm/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /crm/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /crm/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /crm/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /crm/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /crm/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /crm/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /crm/
 
 User-agent: *
 Allow: /
+Disallow: /crm/
 
 Sitemap: https://lightboxasia.com/sitemap.xml

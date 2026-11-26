@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Vendor CRM · Lightbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login" class="screen hidden">
+  <form id="loginForm" class="card login">
+    <h1>Vendor CRM</h1>
+    <p class="muted">Private. Sign in to continue.</p>
+    <label>Email<input id="email" type="email" autocomplete="username" required></label>
+    <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit" class="primary">Sign in</button>
+    <p id="loginError" class="error"></p>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <header class="top">
+    <h1>Vendor CRM</h1>
+    <div class="actions">
+      <button id="addBtn" class="primary">+ Add</button>
+      <button id="exportBtn">Export CSV</button>
+      <button id="logoutBtn">Log out</button>
+    </div>
+  </header>
+  <section class="filters">
+    <input id="q" type="search" placeholder="Search name, products, email, notes…">
+    <select id="fEvent"><option value="">All events</option></select>
+    <select id="fTab"><option value="">All tabs</option></select>
+    <select id="fCat"><option value="">All categories</option></select>
+    <select id="fStatus"><option value="">Any status</option></select>
+  </section>
+  <p id="count" class="muted count"></p>
+  <ul id="list" class="list"></ul>
+</div>
+
+<dialog id="detail">
+  <form id="vForm" method="dialog">
+    <header class="dhead">
+      <h2 id="dTitle">Vendor</h2>
+      <button type="button" id="closeBtn" aria-label="Close">✕</button>
+    </header>
+    <div class="grid">
+      <label class="wide">Name<input name="name" required></label>
+      <label>Status<select name="status"></select></label>
+      <label>Category<input name="category"></label>
+      <label class="wide">Matched business<input name="matched_business"></label>
+      <label class="wide">Products<textarea name="products" rows="2"></textarea></label>
+      <label>Email<input name="email"></label>
+      <label>Phone<input name="phone"></label>
+      <label>Website<input name="website"></label>
+      <label>Instagram<input name="instagram"></label>
+      <label class="wide">Address<textarea name="address" rows="2"></textarea></label>
+      <label>Confidence<input name="confidence"></label>
+      <label class="wide">Research notes<textarea name="research_notes" rows="3"></textarea></label>
+      <label class="wide">My notes<textarea name="notes" rows="4" placeholder="Calls, follow-ups, quotes…"></textarea></label>
+    </div>
+    <div id="newLink" class="grid hidden">
+      <label>Event<select name="new_event"><option value="">(none)</option></select></label>
+      <label>Tab<select name="new_tab"><option>Vendors</option><option>Brands &amp; Sponsors</option><option>Village Heart</option></select></label>
+    </div>
+    <div id="prov" class="prov"></div>
+    <div id="srcs" class="prov"></div>
+    <footer class="dfoot">
+      <button type="button" id="delBtn" class="danger">Delete</button>
+      <span id="saveMsg" class="muted"></span>
+      <button type="submit" class="primary" id="saveBtn">Save</button>
+    </footer>
+  </form>
+</dialog>
+
+<script src="vendor/supabase-2.119.2.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
